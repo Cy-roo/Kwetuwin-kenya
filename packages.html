@@ -1,30 +1,50 @@
 <!DOCTYPE html>
-<html><head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Packages - Kwetu Win Kenya</title>
-<link rel="stylesheet" href="style.css">
-<style>.pkgs{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;padding:20px}
-.pkg{background:#1e293b;padding:25px;border-radius:15px;width:260px;text-align:center}
-.pkg.popular{border:2px solid #f59e0b}</style>
-</head>
-<body>
-<header><div class="logo">🏠 KWETU WIN 🇰🇪</div><a href="companies.html"><button class="btn-green">← Change Bookie</button></a></header>
-<div style="text-align:center;padding:20px">
-<h1>Choose Package 🎯</h1>
-<p>Bookie: <b id="comp" style="color:#f59e0b"></b> | Pay via M-Pesa</p>
-</div>
-<div class="pkgs" id="pkgs"></div>
-<p id="status" style="text-align:center;color:#22c55e"></p>
+<style>body{background:#0f1e3a;color:#fff;font-family:Arial;padding:16px;margin:0}.top{display:flex;justify-content:space-between;align-items:center}.btn{background:#22c55e;color:#fff;padding:10px 14px;border:none;border-radius:8px;font-weight:700;cursor:pointer}.card{background:#fff;color:#111;border-radius:14px;padding:18px;margin:14px 0}.price{font-size:28px;font-weight:900}.green{background:#22c55e;color:#fff}.inp{width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;margin:8px 0;font-size:16px;box-sizing:border-box}.badge{background:#facc15;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}</style>
+</head><body>
+<div class="top"><b style="color:#22c55e">🏠 KWETU WIN 🇰🇪</b><button class="btn" onclick="location.href='index.html'">← Change Bookie</button></div>
+<h1 style="text-align:center">Choose Your Odds 🎯</h1>
+<p style="text-align:center">Bookie: <b id="bookieName">SportPesa</b> | Pay via M-Pesa | Instant STK</p>
+
+<div id="packages"></div>
+
 <script>
-let company = localStorage.getItem('kwetu_company') || 'SportPesa';
-document.getElementById('comp').textContent = company;
-const list = [
-  {name:"DAILY", price:200, desc:"3-5 Tips • 1 Day • Total Odds 5.00+", id:"p1"},
-  {name:"WEEKLY VIP ⭐", price:1000, desc:"5-8 Tips Daily • 7 Days • Total Odds 10.00+ • Jackpot Tips", id:"p2", popular:true},
-  {name:"MONTHLY VIP", price:2500, desc:"All Tips • 30 Days • Correct Score • 1-on-1 Support", id:"p3"}
+let bookie = localStorage.getItem('kwetu_bookie') || 'SportPesa';
+document.getElementById('bookieName').textContent = bookie;
+
+const pkgs = [
+  {name:'10.0 ODDS', odds:'10.0', price:300, desc:'Accumulated Odds 10.0 • 3-4 Sure Games • Win KES 3,000 with 300', tag:'STARTER'},
+  {name:'15.0 ODDS', odds:'15.0', price:450, desc:'Accumulated Odds 15.0 • 4-5 Sure Games • Win KES 6,750 with 450', tag:'POPULAR'},
+  {name:'20.0 ODDS', odds:'20.0', price:500, desc:'Accumulated Odds 20.0 • 5-6 Sure Games • Win KES 10,000 with 500', tag:'BEST VALUE'},
+  {name:'30.0 ODDS', odds:'30.0', price:600, desc:'Accumulated Odds 30.0 • 6-7 Sure Games • Win KES 18,000 with 600', tag:''},
+  {name:'50.0 ODDS', odds:'50.0', price:750, desc:'Accumulated Odds 50.0 • 7-8 Sure Games • Win KES 37,500 with 750', tag:'HIGH WIN'},
+  {name:'100.0 ODDS', odds:'100.0', price:1000, desc:'Accumulated Odds 100.0 • 8-10 Sure Games • JACKPOT • Win KES 100,000 with 1,000', tag:'🔥 JACKPOT'},
 ];
-document.getElementById('pkgs').innerHTML = list.map(p=>`
-<div class="pkg ${p.popular?'popular':''}">
-<h3>${p.name}</h3><h2>KES ${p.price}</h2><p>${p.desc}</p>
-<p style="font-size:12px;color:#94a3b8">Odds prepared for ${company}</p>
-<input type="tel" id="${p.id}"
+
+document.getElementById('packages').innerHTML = pkgs.map(p=>`
+<div class="card">
+  <div style="display:flex;justify-content:space-between"><b style="font-size:20px">${p.name}</b><span class="badge">${p.tag}</span></div>
+  <div class="price">KES ${p.price}</div>
+  <p>${p.desc}</p>
+  <input class="inp" id="phone-${p.odds}" placeholder="Enter M-Pesa Number e.g 0722..." />
+  <button class="btn green" style="width:100%;padding:14px;font-size:16px" onclick="pay('${p.name}',${p.price},'${p.odds}')">PAY KES ${p.price} VIA M-PESA</button>
+</div>`).join('');
+
+async function pay(pkg, price, odds){
+  let phone = document.getElementById('phone-'+odds).value.trim();
+  if(!phone || phone.length < 10){ alert('Enter valid M-Pesa number'); return; }
+  localStorage.setItem('kwetu_package', pkg);
+  localStorage.setItem('kwetu_odds', odds);
+  localStorage.setItem('kwetu_phone', phone);
+  alert('Sending STK Push to '+phone+' for '+pkg+'... Check your phone');
+  try{
+    const res = await fetch('/api/pay', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone, amount: price, serviceName: pkg})});
+    const data = await res.json();
+    console.log(data);
+    alert('STK Sent! Enter M-Pesa PIN.');
+    setTimeout(()=> location.href='predictions.html', 3000);
+  }catch(e){ alert('Error: '+e.message); }
+}
+</script>
+</body></html>
