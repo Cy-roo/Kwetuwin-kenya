@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packages - Kwetu Win Kenya</title>
+<link rel="stylesheet" href="style.css">
+<style>.pkgs{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;padding:20px}
+.pkg{background:#1e293b;padding:25px;border-radius:15px;width:260px;text-align:center}
+.pkg.popular{border:2px solid #f59e0b}</style>
+</head>
+<body>
+<header><div class="logo">🏠 KWETU WIN 🇰🇪</div><a href="companies.html"><button class="btn-green">← Change Bookie</button></a></header>
+<div style="text-align:center;padding:20px">
+<h1>Choose Package 🎯</h1>
+<p>Bookie: <b id="comp" style="color:#f59e0b"></b> | Pay via M-Pesa</p>
+</div>
+<div class="pkgs" id="pkgs"></div>
+<p id="status" style="text-align:center;color:#22c55e"></p>
+<script>
+let company = localStorage.getItem('kwetu_company') || 'SportPesa';
+document.getElementById('comp').textContent = company;
+const list = [
+  {name:"DAILY", price:200, desc:"3-5 Tips • 1 Day • Total Odds 5.00+", id:"p1"},
+  {name:"WEEKLY VIP ⭐", price:1000, desc:"5-8 Tips Daily • 7 Days • Total Odds 10.00+ • Jackpot Tips", id:"p2", popular:true},
+  {name:"MONTHLY VIP", price:2500, desc:"All Tips • 30 Days • Correct Score • 1-on-1 Support", id:"p3"}
+];
+document.getElementById('pkgs').innerHTML = list.map(p=>`
+<div class="pkg ${p.popular?'popular':''}">
+<h3>${p.name}</h3><h2>KES ${p.price}</h2><p>${p.desc}</p>
+<p style="font-size:12px;color:#94a3b8">Odds prepared for ${company}</p>
+<input type="tel" id="${p.id}"
