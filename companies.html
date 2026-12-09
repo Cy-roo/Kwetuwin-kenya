@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose Bookie - Kwetu Win Kenya</title>
+<link rel="stylesheet" href="style.css">
+<style>.grid{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;padding:20px}
+.comp{background:#1e293b;padding:20px;border-radius:15px;width:200px;text-align:center;cursor:pointer}</style>
+</head>
+<body>
+<header><div class="logo">🏠 KWETU WIN 🇰🇪</div><a href="index.html"><button class="btn-green">← Back</button></a></header>
+<div style="text-align:center;padding:20px">
+<h1>Chagua Kampuni Yako / Select Your Bookie</h1>
+<p>Odds zetu zimeandaliwa kwa kampuni uliyochagua</p>
+<div class="grid" id="list"></div>
+</div>
+<script>
+const comps = [
+  { name:"SportPesa", color:"#00a651", tag:"Most Popular • Jackpot Available" },
+  { name:"Betika", color:"#ffcc00", tag:"Best for Small Stakes • Aviator" },
+  { name:"Mozzartbet", color:"#e31e24", tag:"High Odds • Fast Payout" },
+  { name:"OdiBets", color:"#00b4d8", tag:"ODI League • Low Minimum" },
+  { name:"1xBet", color:"#2a5fff", tag:"Highest Odds • International" }
+];
+document.getElementById('list').innerHTML = comps.map(c=>`
+<div class="comp" onclick="select('${c.name}')">
+  <div style="width:60px;height:60px;background:${c.color};border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold">${c.name.charAt(0)}</div>
+  <h3>${c.name}</h3>
+  <p style="color:#94a3b8;font-size:13px">${c.tag}</p>
+  <button class="btn-green">Select →</button>
+</div>`).join('');
+function select(name){
+  localStorage.setItem('kwetu_company', name);
+  window.location.href='packages.html';
+}
+</script>
+</body></html>
