@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's Predictions - Kwetu Win Kenya</title>
+<link rel="stylesheet" href="style.css">
+<style>.tip{background:#1e293b;padding:15px;border-radius:12px;margin:15px auto;max-width:600px}</style>
+</head>
+<body>
+<header><div class="logo">🏠 KWETU WIN 🇰🇪</div><a href="packages.html"><button class="btn-yellow">Buy Package</button></a></header>
+<div style="text-align:center;padding:20px">
+  <h1>🔥 Today's Predictions</h1>
+  <p>Bookie: <b id="compName" style="color:#f59e0b"></b> | Package: <b id="pkgName"></b></p>
+  <p style="color:#94a3b8;font-size:13px">Odds are checked for your bookie.</p>
+</div>
+<div id="locked" style="text-align:center;padding:30px;display:none">
+  <h2>🔒 Locked</h2>
+  <p>Buy a package to unlock all predictions for <b id="lockedComp"></b></p>
+  <a href="packages.html"><button class="btn-big">VIEW PACKAGES</button></a>
+  <div id="freeTips"></div>
+</div>
+<div id="unlocked" style="display:none">
+  <div id="tipsList"></div>
+  <p style="text-align:center;font-size:12px;color:#94a3b8;padding:20px">Bet responsibly. 18+ Only. Predictions are analysis, not guarantee. Kwetu Win is not a bookmaker.</p>
+</div>
+<script>
+async function loadTips(){
+  const company = localStorage.getItem('kwetu_company') || 'SportPesa';
+  const userPkg = localStorage.getItem('kwetu_package') || 'FREE';
+  const paid = localStorage.getItem('kwetu_paid') === 'yes';
+  document.getElementById('compName').textContent = company;
+  document.getElementById('pkgName').textContent = userPkg;
+  document.getElementById('lockedComp').textContent = company;
+  const res = await fetch('predictions.json');
+  const allTips = await res.json();
+  let companyTips = allTips.filter(t => t.company === company || t.company === 'ALL');
+  let visible = companyTips.filter(t => {
+    if(t.package === 'FREE') return true;
+    if(!paid) return false;
+    if(userPkg === 'MONTHLY' || userPkg === 'MONTHLY VIP
